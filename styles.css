@@ -1,0 +1,330 @@
+/* =====================
+   RESET & BASE
+===================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f3f4f6;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 100%;
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* =====================
+   HEADER
+===================== */
+h1 {
+  font-size: 1.6rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #111827;
+  letter-spacing: 0.5px;
+}
+
+/* =====================
+   FORM (ADD TASK)
+===================== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+form input,
+form button {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+form input:focus {
+  outline: 2px solid #2563eb;
+  border-color: transparent;
+}
+
+form button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  background: #1d4ed8;
+}
+
+form button:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Sticky input on mobile */
+@media (max-width: 600px) {
+  form {
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    padding: 0.6rem;
+    z-index: 10;
+    border-bottom: 1px solid #e5e7eb;
+  }
+}
+
+/* =====================
+   CALENDAR
+===================== */
+.calendar {
+  margin-bottom: 1.2rem;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.calendar-header button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.calendar-header button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  background: #1d4ed8;
+}
+
+.calendar-header button:active {
+  transform: scale(0.95);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+}
+
+.calendar-day {
+  min-height: 44px;
+  background: #f9fafb;
+  padding: 0.4rem;
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+  opacity: 0;
+  animation: fadeInUp 0.25s ease forwards;
+}
+
+.calendar-day.today {
+  outline: 2px solid #2563eb;
+}
+
+.calendar-day.has-tasks {
+  background: #dcfce7;
+}
+
+.calendar-day.overdue {
+  background: #fee2e2;
+}
+
+.calendar-day span {
+  display: block;
+  font-size: 0.65rem;
+  color: #374151;
+}
+
+.calendar-day:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.calendar-day:active {
+  transform: scale(0.95);
+}
+
+/* =====================
+   TASK LIST
+===================== */
+.task-group {
+  opacity: 0;
+  animation: fadeInUp 0.35s ease forwards;
+}
+
+.task-group h3 {
+  margin-top: 1.2rem;
+  margin-bottom: 0.4rem;
+  color: #2563eb;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9fafb;
+  padding: 0.75rem;
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+  border-left: 6px solid transparent;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+  opacity: 0;
+  animation: fadeInUp 0.3s ease forwards;
+}
+
+.task-item span {
+  max-width: 75%;
+  line-height: 1.3;
+}
+
+.task-item.completed span {
+  text-decoration: line-through;
+  color: #6b7280;
+  opacity: 0.7;
+  transition: color 0.2s ease, text-decoration 0.2s ease, opacity 0.2s ease;
+}
+
+/* Status colors */
+.task-item.overdue {
+  border-left-color: #dc2626;
+}
+
+.task-item.today {
+  border-left-color: #f59e0b;
+}
+
+.task-item.upcoming {
+  border-left-color: #16a34a;
+}
+
+.task-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.task-item:active {
+  transform: scale(0.98);
+}
+
+/* Delete button */
+.task-item button {
+  background: #ef4444;
+  border: none;
+  color: white;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.task-item button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+  background: #dc2626;
+}
+
+.task-item button:active {
+  transform: scale(0.95);
+}
+
+small {
+  font-size: 0.7rem;
+  color: #6b7280;
+}
+
+/* =====================
+   TABLET & DESKTOP
+===================== */
+@media (min-width: 768px) {
+  .app {
+    max-width: 550px;
+    margin: auto;
+  }
+
+  form {
+    flex-direction: row;
+  }
+
+  form input[type="text"] {
+    flex: 2;
+  }
+
+  form input[type="date"] {
+    flex: 1;
+  }
+
+  form button {
+    flex: 1;
+  }
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.3s ease forwards;
+}
+
+/* =====================
+   ACCESSIBILITY
+===================== */
+button:focus-visible,
+.calendar-day:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}

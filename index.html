@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habtech TaskFlow To-Do List</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#2563eb" />
+  </head>
+  <body>
+    <div class="app">
+      <h1>Habtech To-Do-List</h1>
+
+      <!-- Task Form -->
+      <form id="task-form">
+        <input type="text" id="task-input" placeholder="New task..." required />
+        <input type="date" id="task-date" required />
+        <button>Add</button>
+      </form>
+
+      <!-- Calendar -->
+      <section class="calendar">
+        <div class="calendar-header">
+          <button id="prev">‹</button>
+          <strong id="month-year"></strong>
+          <button id="next">›</button>
+        </div>
+        <div class="calendar-grid" id="calendar"></div>
+      </section>
+
+      <!-- Task List -->
+      <div id="task-list"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
